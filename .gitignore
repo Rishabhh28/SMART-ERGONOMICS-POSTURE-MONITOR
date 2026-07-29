@@ -1,0 +1,25 @@
+# Virtual Environment
+.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# IDE files
+.idea/
+.vscode/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Dataset
+datasets/
+
+# Logs
+logs/reports/
+
+
+# PyInstaller
+build/
+dist/
+*.spec

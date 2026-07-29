@@ -1,0 +1,8 @@
+,good,head_down,lean_left,lean_right,slouch,too_close,too_far
+good,154,1,0,0,0,0,0
+head_down,0,155,0,0,0,0,0
+lean_left,0,0,155,0,0,0,0
+lean_right,0,0,0,155,0,0,0
+slouch,0,0,0,0,155,0,0
+too_close,0,0,0,0,1,154,0
+too_far,0,0,0,0,0,0,155
