@@ -280,24 +280,6 @@ python app.py
 
 ---
 
-# Screenshots
-
-Add screenshots here after deployment.
-
-Example:
-
-```
-screenshots/
-
-home.png
-
-alert.png
-
-report.png
-```
-
----
-
 # Author
 
 **Rishabh Anil Sharma**
