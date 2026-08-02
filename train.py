@@ -51,15 +51,8 @@ x = np.array(x, dtype=np.float32)
 y = np.array(y, dtype=np.int32)
 
 
-# print("X Shape :", x.shape)
-# print("y Shape :", y.shape)
-
-# print("Feature Shape :", x[0].shape)
-# print("First Label :", y[0])
-# print("done")
 x_train, x_test, y_train, y_test = train_test_split(x, y, test_size=0.2, random_state=RANDOM_STATE, stratify=y)
-# print("Training Samples :", len(x_train))
-# print("Testing Samples  :", len(x_test))
+
 models = {
     "Logistic Regression": LogisticRegression(
         max_iter=1000,
