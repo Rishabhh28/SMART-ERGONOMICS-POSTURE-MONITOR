@@ -20,11 +20,16 @@ def face_present(frame):
     return len(faces) > 0
 
 def showNotification():
-    notification.notify(
-        title = "Smart Ergonomics Monitor",
-        message = "Bad Posture detected\nPlease straighten up your back",
-        timeout = 5,
-    )
+    try:
+        notify = getattr(notification, "notify", None)
+        if callable(notify):
+            notify(
+                title = "Smart Ergonomics Monitor",
+                message = "Bad Posture detected\nPlease straighten up your back",
+                timeout = 5,
+            )
+    except Exception as e:
+        print(f"Notification error: {e}")
 
 def playALert():
     playsound(str(SOUND_PATH), block = False )
@@ -65,7 +70,7 @@ def predict_posture(model, frame):
     preprocessed_frame = PreProcessImg(frame)
     preprocessed_frame = preprocessed_frame.reshape(1, -1)
     prediction = model.predict(preprocessed_frame)
-    return prediction[0]
+    return int(prediction[0])
 
 def main():
     model = load_model()
@@ -116,7 +121,10 @@ def main():
                 bad_posture_start_time = None
                 elapsed_time = 0
                 
-            posture = LABELS.get(prediction) 
+            if prediction is not None:
+                posture = LABELS.get(prediction, "Unknown")
+            else:
+                posture = "Unknown"
             stats.update(posture)
             current_time = time.time()
             if posture in BAD_POSTURES:

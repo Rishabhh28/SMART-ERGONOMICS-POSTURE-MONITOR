@@ -105,7 +105,7 @@ def genrateHistoryGraph():
             f"Total Alerts: {df['Alerts'].sum()}"
         )
         fig.text(0.5, 0.02, summary, ha="center", va="bottom", fontsize=12)
-        plt.tight_layout(rect=[0, 0.05, 1, 0.95])
+        plt.tight_layout(rect=(0, 0.05, 1, 0.95))
         plt.savefig(LOG_DIR / "HISTORYREPORT.png", dpi=300, bbox_inches="tight")
         plt.close()
 

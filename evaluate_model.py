@@ -87,10 +87,11 @@ results_df.to_csv(
 # -----------------------------
 # Save Classification Report
 # -----------------------------
+labels = list(CLASS_NAME.keys())
 report = classification_report(
     y_true,
     y_pred,
-    target_names=CLASS_NAME.keys(),
+    target_names=labels,
     output_dict=True
 )
 
@@ -108,8 +109,8 @@ cm = confusion_matrix(y_true, y_pred)
 
 cm_df = pd.DataFrame(
     cm,
-    index=CLASS_NAME.keys(),
-    columns=CLASS_NAME.keys()
+    index=labels,
+    columns=labels
 )
 
 cm_df.to_csv(
